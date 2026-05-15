@@ -70,8 +70,9 @@ function animate_support_apply( $block_type, $block_attributes ) {
     // If the IntersectionObserver finds it already present, it skips
     // the element and the scroll trigger never fires.
     return array(
-        'class'         => trim( $animation_name . ' ' . $animation_speed ),
-        'data-animate'  => 'true',
+        'class'         => trim( $animation_speed ),
+        'data-animate-name'  => $animation_name,
+		'data-animate' => 'true',
     );
 }
 

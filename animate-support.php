@@ -71,6 +71,7 @@ function animate_support_enqueue_frontend_assets() {
         $asset['version'],
         true
     );
+
 }
 add_action( 'wp_enqueue_scripts', 'animate_support_enqueue_frontend_assets' );
 

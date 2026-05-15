@@ -7,46 +7,45 @@ import { useEffect } from '@wordpress/element';
 import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 
-// ─── Animation options ────────────────────────────────────────────────────────
-// src/index.js (continued)
+
 const ANIMATION_OPTIONS = [
 	{ label: __('— None —', 'animate-support'), value: '' },
 	// Attention seekers
-	{ label: __('Bounce', 'animate-support'), value: 'animate__animated animate__bounce' },
-	{ label: __('Flash', 'animate-support'), value: 'animate__animated animate__flash' },
-	{ label: __('Pulse', 'animate-support'), value: 'animate__animated animate__pulse' },
-	{ label: __('Rubber Band', 'animate-support'), value: 'animate__animated animate__rubberBand' },
-	{ label: __('Shake X', 'animate-support'), value: 'animate__animated animate__shakeX' },
-	{ label: __('Tada', 'animate-support'), value: 'animate__animated animate__tada' },
-	{ label: __('Heart Beat', 'animate-support'), value: 'animate__animated animate__heartBeat' },
+	{ label: __('Bounce', 'animate-support'), value: 'animate__bounce' },
+	{ label: __('Flash', 'animate-support'), value: 'animate__flash' },
+	{ label: __('Pulse', 'animate-support'), value: 'animate__pulse' },
+	{ label: __('Rubber Band', 'animate-support'), value: 'animate__rubberBand' },
+	{ label: __('Shake X', 'animate-support'), value: 'animate__shakeX' },
+	{ label: __('Tada', 'animate-support'), value: 'animate__tada' },
+	{ label: __('Heart Beat', 'animate-support'), value: 'animate__heartBeat' },
 	// Fading entrances
-	{ label: __('Fade In', 'animate-support'), value: 'animate__animated animate__fadeIn' },
-	{ label: __('Fade In Down', 'animate-support'), value: 'animate__animated animate__fadeInDown' },
-	{ label: __('Fade In Left', 'animate-support'), value: 'animate__animated animate__fadeInLeft' },
-	{ label: __('Fade In Right', 'animate-support'), value: 'animate__animated animate__fadeInRight' },
-	{ label: __('Fade In Up', 'animate-support'), value: 'animate__animated animate__fadeInUp' },
+	{ label: __('Fade In', 'animate-support'), value: 'animate__fadeIn' },
+	{ label: __('Fade In Down', 'animate-support'), value: 'animate__fadeInDown' },
+	{ label: __('Fade In Left', 'animate-support'), value: 'animate__fadeInLeft' },
+	{ label: __('Fade In Right', 'animate-support'), value: 'animate__fadeInRight' },
+	{ label: __('Fade In Up', 'animate-support'), value: 'animate__fadeInUp' },
 	// Zooming entrances
-	{ label: __('Zoom In', 'animate-support'), value: 'animate__animated animate__zoomIn' },
-	{ label: __('Zoom In Down', 'animate-support'), value: 'animate__animated animate__zoomInDown' },
-	{ label: __('Zoom In Up', 'animate-support'), value: 'animate__animated animate__zoomInUp' },
+	{ label: __('Zoom In', 'animate-support'), value: 'animate__zoomIn' },
+	{ label: __('Zoom In Down', 'animate-support'), value: 'animate__zoomInDown' },
+	{ label: __('Zoom In Up', 'animate-support'), value: 'animate__zoomInUp' },
 	// Sliding entrances
-	{ label: __('Slide In Down', 'animate-support'), value: 'animate__animated animate__slideInDown' },
-	{ label: __('Slide In Left', 'animate-support'), value: 'animate__animated animate__slideInLeft' },
-	{ label: __('Slide In Right', 'animate-support'), value: 'animate__animated animate__slideInRight' },
-	{ label: __('Slide In Up', 'animate-support'), value: 'animate__animated animate__slideInUp' },
+	{ label: __('Slide In Down', 'animate-support'), value: 'animate__slideInDown' },
+	{ label: __('Slide In Left', 'animate-support'), value: 'animate__slideInLeft' },
+	{ label: __('Slide In Right', 'animate-support'), value: 'animate__slideInRight' },
+	{ label: __('Slide In Up', 'animate-support'), value: 'animate__slideInUp' },
 	// Back entrances
-	{ label: __('Back In Down', 'animate-support'), value: 'animate__animated animate__backInDown' },
-	{ label: __('Back In Left', 'animate-support'), value: 'animate__animated animate__backInLeft' },
-	{ label: __('Back In Right', 'animate-support'), value: 'animate__animated animate__backInRight' },
-	{ label: __('Back In Up', 'animate-support'), value: 'animate__animated animate__backInUp' },
+	{ label: __('Back In Down', 'animate-support'), value: 'animate__backInDown' },
+	{ label: __('Back In Left', 'animate-support'), value: 'animate__backInLeft' },
+	{ label: __('Back In Right', 'animate-support'), value: 'animate__backInRight' },
+	{ label: __('Back In Up', 'animate-support'), value: 'animate__backInUp' },
 	// Rotating / flipping
-	{ label: __('Rotate In', 'animate-support'), value: 'animate__animated animate__rotateIn' },
-	{ label: __('Flip In X', 'animate-support'), value: 'animate__animated animate__flipInX' },
-	{ label: __('Flip In Y', 'animate-support'), value: 'animate__animated animate__flipInY' },
+	{ label: __('Rotate In', 'animate-support'), value: 'animate__rotateIn' },
+	{ label: __('Flip In X', 'animate-support'), value: 'animate__flipInX' },
+	{ label: __('Flip In Y', 'animate-support'), value: 'animate__flipInY' },
 	// Specials
-	{ label: __('Jack In The Box', 'animate-support'), value: 'animate__animated animate__jackInTheBox' },
-	{ label: __('Roll In', 'animate-support'), value: 'animate__animated animate__rollIn' },
-	{ label: __('Light Speed In Right', 'animate-support'), value: 'animate__animated animate__lightSpeedInRight' },
+	{ label: __('Jack In The Box', 'animate-support'), value: 'animate__jackInTheBox' },
+	{ label: __('Roll In', 'animate-support'), value: 'animate__rollIn' },
+	{ label: __('Light Speed In Right', 'animate-support'), value: 'animate__lightSpeedInRight' },
 ];
 
 const SPEED_OPTIONS = [
@@ -96,41 +95,53 @@ const withAnimationControls = createHigherOrderComponent(
 
 		const { animationName, animationSpeed } = attributes;
 
-		// ── Live preview in the editor ─────────────────────────────────────
-		useEffect( () => {
-		    if ( ! animationName ) {
-		        return;
-		    }
+		useEffect(() => {
+			if (!animationName) {
+				return;
+			}
+			
+			const editorIframe = document.querySelector(
+				'iframe[name="editor-canvas"]'
+			);
 
-		    // Find the block's wrapper element in the editor canvas by its
-		    // data-block attribute, which Gutenberg sets to the block's clientId.
-		    const blockEl = document.querySelector(
-		        `[data-block="${ clientId }"]`
-		    );
+			const editorDocument =
+				editorIframe?.contentDocument ||
+				editorIframe?.contentWindow?.document ||
+				document;
 
-		    if ( ! blockEl ) {
-		        return;
-		    }
+			const blockEl = editorDocument.querySelector(
+				`[data-block="${clientId}"]`
+			);
 
-		    // Remove any leftover animate__animated from a previous preview
-		    // before starting fresh.
-		    blockEl.classList.remove( 'animate__animated' );
+			if (!blockEl) {
+				return;
+			}
 
-		    // A brief rAF ensures the class removal is painted before we
-		    // re-add it, giving the browser a clean animation start.
-		    const raf = requestAnimationFrame( () => {
-		        blockEl.classList.add( 'animate__animated' );
+			// Remove previous animation classes
+			blockEl.classList.remove(
+				'animate__animated',
+				...ANIMATION_OPTIONS.map((item) => item.value).filter(Boolean),
+				...SPEED_OPTIONS.map((item) => item.value).filter(Boolean)
+			);
 
-		        const cleanup = () => {
-		            blockEl.classList.remove( 'animate__animated' );
-		            blockEl.removeEventListener( 'animationend', cleanup );
-		        };
+			const raf = requestAnimationFrame(() => {
+				// Restart animation
+				void blockEl.offsetWidth;
 
-		        blockEl.addEventListener( 'animationend', cleanup, { once: true } );
-		    } );
+				// Add animation base class
+				blockEl.classList.add('animate__animated');
 
-		    return () => cancelAnimationFrame( raf );
-		}, [ animationName, animationSpeed, clientId ] );
+				// Add selected animation
+				blockEl.classList.add(animationName);
+
+				// Add speed class if selected
+				if (animationSpeed) {
+					blockEl.classList.add(animationSpeed);
+				}
+			});
+
+			return () => cancelAnimationFrame(raf);
+		}, [animationName, animationSpeed]);
 
 		return (
 			<>
@@ -175,78 +186,36 @@ addFilter(
 );
 
 // src/index.js (continued)
-
-const withAnimationClassName = createHigherOrderComponent(
-	(BlockListBlock) => (props) => {
-		const { name, attributes } = props;
-
-		if (!hasBlockSupport(name, 'animation')) {
-			return <BlockListBlock {...props} />;
-		}
-
-		const { animationName, animationSpeed } = attributes;
-
-		if (!animationName) {
-			return <BlockListBlock {...props} />;
-		}
-
-		const extraClass = [
-			animationName,
-			animationSpeed,
-		].filter(Boolean).join(' ');
-
-		return (
-			<BlockListBlock
-				{...props}
-				className={`${props.className || ''} ${extraClass}`.trim()}
-			/>
-		);
-	},
-	'withAnimationClassName'
-);
-
-addFilter(
-	'editor.BlockListBlock',
-	'animate-support/block-list-block',
-	withAnimationClassName
-);
-
-// src/index.js (continued)
-// src/index.js (continued)
-
 function applyAnimationExtraProps( extraProps, blockType, attributes ) {
     if ( ! hasBlockSupport( blockType, 'animation' ) ) {
         return extraProps;
     }
 
-    const { animationName, animationSpeed } = attributes;
-
+	const { animationName, animationSpeed } = attributes;
+	
     if ( ! animationName ) {
         return extraProps;
     }
 
     // Build the class list — animation name + optional speed.
-    const extraClass = [ animationName, animationSpeed ]
+	const extraClass = [
+		'animate__animated',
+		animationSpeed
+	]
         .filter( Boolean )
         .join( ' ' );
 
-    // Strip animate__animated from any existing className — it must never
-    // be in the saved markup or the IntersectionObserver will find nothing.
-    const existingClass = ( extraProps.className || '' )
-        .split( ' ' )
-        .filter( ( cls ) => cls !== 'animate__animated' )
-        .join( ' ' );
-
-    return {
-        ...extraProps,
-        className: [ existingClass, extraClass ]
-            .filter( Boolean )
-            .join( ' ' ),
-        // data-animate tells the front-end observer this element is ready
-        // to be triggered. Using a data attribute avoids any dependency on
-        // the presence or absence of animate__animated in the class list.
-        'data-animate': 'true',
-    };
+   return {
+		...extraProps,
+		className: [
+			extraProps.className,
+			extraClass,
+		]
+			.filter(Boolean)
+			.join(' '),
+	    'data-animate-name': animationName,
+		'data-animate': 'true',
+	};
 }
 
 addFilter(
