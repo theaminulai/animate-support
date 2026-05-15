@@ -4,7 +4,7 @@
  * Description: Adds scroll-triggered Animate.css animations to any block via a custom block support.
  * Version:     1.0.0
  * Requires at least: 6.2
- * License:     GPL-2.0-or-later
+ * License:     GPL-3.0-or-later
  */
 
 defined( 'ABSPATH' ) || exit;
