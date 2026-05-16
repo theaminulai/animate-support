@@ -56,6 +56,12 @@ const SPEED_OPTIONS = [
 	{ label: __('Slower (3s)', 'animate-support'), value: 'animate__slower' },
 ];
 
+/**
+ * Add animation attribute definitions to supported block settings.
+ *
+ * @param {Object} settings Block registration settings.
+ * @return {Object} Updated settings with animation attributes.
+ */
 function addAnimationAttributes(settings) {
 	if (!hasBlockSupport(settings, 'animation')) {
 		return settings;
@@ -85,6 +91,13 @@ addFilter(
 );
 
 // src/index.js (continued)
+/**
+ * Wrap the block editor to expose animation controls in the inspector and
+ * synchronize selected animation classes into the editor canvas.
+ *
+ * @param {Function} BlockEdit Original block edit component.
+ * @return {Function} Enhanced block edit component.
+ */
 const withAnimationControls = createHigherOrderComponent(
 	(BlockEdit) => (props) => {
 		const { name, attributes, setAttributes, clientId } = props;
@@ -99,7 +112,7 @@ const withAnimationControls = createHigherOrderComponent(
 			if (!animationName) {
 				return;
 			}
-			
+
 			const editorIframe = document.querySelector(
 				'iframe[name="editor-canvas"]'
 			);
@@ -186,26 +199,34 @@ addFilter(
 );
 
 // src/index.js (continued)
-function applyAnimationExtraProps( extraProps, blockType, attributes ) {
-    if ( ! hasBlockSupport( blockType, 'animation' ) ) {
-        return extraProps;
-    }
+/**
+ * Add the animation-related front-end attributes to saved block markup.
+ *
+ * @param {Object} extraProps Existing save element props.
+ * @param {Object} blockType Block type registration.
+ * @param {Object} attributes Block attributes.
+ * @return {Object} Merged save props.
+ */
+function applyAnimationExtraProps(extraProps, blockType, attributes) {
+	if (!hasBlockSupport(blockType, 'animation')) {
+		return extraProps;
+	}
 
 	const { animationName, animationSpeed } = attributes;
-	
-    if ( ! animationName ) {
-        return extraProps;
-    }
 
-    // Build the class list — animation name + optional speed.
+	if (!animationName) {
+		return extraProps;
+	}
+
+	// Build the class list — animation name + optional speed.
 	const extraClass = [
 		'animate__animated',
 		animationSpeed
 	]
-        .filter( Boolean )
-        .join( ' ' );
+		.filter(Boolean)
+		.join(' ');
 
-   return {
+	return {
 		...extraProps,
 		className: [
 			extraProps.className,
@@ -213,50 +234,57 @@ function applyAnimationExtraProps( extraProps, blockType, attributes ) {
 		]
 			.filter(Boolean)
 			.join(' '),
-	    'data-animate-name': animationName,
+		'data-animate-name': animationName,
 		'data-animate': 'true',
 	};
 }
 
 addFilter(
-    'blocks.getSaveContent.extraProps',
-    'animate-support/save-props',
-    applyAnimationExtraProps
+	'blocks.getSaveContent.extraProps',
+	'animate-support/save-props',
+	applyAnimationExtraProps
 );
 
 // src/index.js (continued — add before the other filters)
 const SUPPORTED_CORE_BLOCKS = [
-    'core/paragraph',
-    'core/heading',
-    'core/image',
-    'core/group',
-    'core/cover',
-    'core/columns',
-    'core/column',
-    'core/buttons',
-    'core/button',
-    'core/quote',
-    'core/separator',
+	'core/paragraph',
+	'core/heading',
+	'core/image',
+	'core/group',
+	'core/cover',
+	'core/columns',
+	'core/column',
+	'core/buttons',
+	'core/button',
+	'core/quote',
+	'core/separator',
 	'core/media-text',
 ];
 
-function addAnimationSupportToCoreBlocks( settings, name ) {
-    if ( ! SUPPORTED_CORE_BLOCKS.includes( name ) ) {
-        return settings;
-    }
+/**
+ * Enable animation support for the plugin's supported core blocks.
+ *
+ * @param {Object} settings Block registration settings.
+ * @param {string} name Block name.
+ * @return {Object} Updated settings when the block is supported.
+ */
+function addAnimationSupportToCoreBlocks(settings, name) {
+	if (!SUPPORTED_CORE_BLOCKS.includes(name)) {
+		return settings;
+	}
 
-    return {
-        ...settings,
-        supports: {
-            ...settings.supports,
-            animation: true,
-        },
-    };
+	return {
+		...settings,
+		supports: {
+			...settings.supports,
+			animation: true,
+		},
+	};
 }
 
 addFilter(
-    'blocks.registerBlockType',
-    'animate-support/add-to-core-blocks',
-    addAnimationSupportToCoreBlocks,
-    5   // Priority 5 — runs before the attribute filter at priority 10
+	'blocks.registerBlockType',
+	'animate-support/add-to-core-blocks',
+	addAnimationSupportToCoreBlocks,
+	5   // Priority 5 — runs before the attribute filter at priority 10
 );

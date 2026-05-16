@@ -1,3 +1,7 @@
+/**
+ * Initialize front-end animation triggers for elements that declare
+ * `data-animate-name`, while respecting the user's reduced-motion preference.
+ */
 (function () {
 	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 		return;
